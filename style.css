@@ -1,0 +1,702 @@
+/* Last Prompt Viewer - Extension Styles */
+
+/* Panel container - Floating mode */
+#last_prompt_panel:not(.inline-drawer) {
+    position: absolute;
+    right: 0;
+    top: 60px;
+    width: 400px;
+    height: calc(100% - 60px);
+    background: var(--bg-primary, #1a1a1a);
+    border-left: 2px solid var(--border-color, #444);
+    padding: 10px;
+    overflow-y: auto;
+    z-index: 9999;
+    transform: translateX(100%);
+    transition: transform 0.2s ease-in-out;
+    box-sizing: border-box;
+}
+
+#last_prompt_panel:not(.inline-drawer).open {
+    transform: translateX(0);
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Panel container - Integrated mode (inline-drawer) */
+#last_prompt_panel.inline-drawer {
+    margin-top: 10px;
+}
+
+#last_prompt_panel.inline-drawer .inline-drawer-content {
+    /* Ensure no clipping; let parent page scroll instead of locking the drawer */
+    max-height: none !important;
+    overflow: visible;
+}
+
+/* Header styles */
+.lpv-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color, #444);
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.lpv-header span {
+    font-weight: bold;
+    font-size: 14px;
+    color: var(--text-color, #fff);
+}
+
+.lpv-header-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+.lpv-header button {
+    background: var(--bg-secondary, #2a2a2a);
+    border: 1px solid var(--border-color, #444);
+    color: var(--text-color, #fff);
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 12px;
+    transition: background 0.15s ease;
+}
+
+.lpv-header button:hover {
+    background: var(--bg-hover, #3a3a3a);
+}
+
+/* Body styles */
+.lpv-body {
+    font-size: 13px;
+    /* Prevent nested scroll traps when drawers expand */
+    overflow: visible;
+}
+
+.lpv-body p {
+    color: var(--text-muted, #888);
+    font-style: italic;
+}
+
+/* Collapsible sections */
+#last_prompt_panel details {
+    margin-bottom: 10px;
+    border: 1px solid var(--border-color, #444);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#last_prompt_panel summary {
+    padding: 8px 10px;
+    background: var(--bg-secondary, #2a2a2a);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-color, #fff);
+    user-select: none;
+    list-style: none;
+}
+
+#last_prompt_panel summary::-webkit-details-marker {
+    display: none;
+}
+
+#last_prompt_panel summary::before {
+    content: "▶ ";
+    font-size: 10px;
+    margin-right: 5px;
+    display: inline-block;
+    transition: transform 0.15s ease;
+}
+
+#last_prompt_panel details[open] summary::before {
+    transform: rotate(90deg);
+}
+
+#last_prompt_panel summary:hover {
+    background: var(--bg-hover, #3a3a3a);
+}
+
+#last_prompt_panel pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    background: var(--bg-secondary, #2a2a2a);
+    padding: 8px 10px;
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-color, #ddd);
+    /* Allow pre blocks to size naturally and scroll if needed */
+    max-height: none;
+    overflow-y: auto;
+    border-top: 1px solid var(--border-color, #444);
+}
+
+/* Button styles */
+#last_prompt_button {
+    cursor: pointer;
+}
+
+#last_prompt_button:hover {
+    color: var(--accent-color, #4a9eff);
+}
+
+/* Scrollbar styling for panel */
+#last_prompt_panel::-webkit-scrollbar,
+#last_prompt_panel pre::-webkit-scrollbar {
+    width: 6px;
+}
+
+#last_prompt_panel::-webkit-scrollbar-track,
+#last_prompt_panel pre::-webkit-scrollbar-track {
+    background: var(--bg-primary, #1a1a1a);
+}
+
+#last_prompt_panel::-webkit-scrollbar-thumb,
+#last_prompt_panel pre::-webkit-scrollbar-thumb {
+    background: var(--border-color, #444);
+    border-radius: 3px;
+}
+
+#last_prompt_panel::-webkit-scrollbar-thumb:hover,
+#last_prompt_panel pre::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted, #666);
+}
+
+/* ========================================
+   DIFF FEATURE STYLES
+   ======================================== */
+
+/* Diff section container */
+.lpv-diff-section {
+    margin-bottom: 10px;
+    border: 1px solid var(--border-color, #444);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.lpv-diff-section[open] {
+    border-color: var(--accent-color, #4a9eff);
+}
+
+/* Diff summary header */
+.lpv-diff-summary {
+    padding: 8px 10px;
+    background: var(--bg-secondary, #2a2a2a);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-color, #fff);
+    user-select: none;
+    list-style: none;
+}
+
+.lpv-diff-summary::-webkit-details-marker {
+    display: none;
+}
+
+.lpv-diff-summary::before {
+    content: "▶ ";
+    font-size: 10px;
+    margin-right: 5px;
+    display: inline-block;
+    transition: transform 0.15s ease;
+}
+
+.lpv-diff-section[open] .lpv-diff-summary::before {
+    transform: rotate(90deg);
+}
+
+.lpv-diff-summary:hover {
+    background: var(--bg-hover, #3a3a3a);
+}
+
+/* Diff content area */
+.lpv-diff-content {
+    background: var(--bg-secondary, #2a2a2a);
+    padding: 0;
+    border-top: 1px solid var(--border-color, #444);
+}
+
+/* Diff container and pre */
+.lpv-diff-container {
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 400px;
+}
+
+.lpv-diff-pre {
+    margin: 0;
+    padding: 8px 0;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: pre;
+    background: transparent;
+    border: none;
+}
+
+/* Diff line styles */
+.lpv-diff-line {
+    display: flex;
+    padding: 1px 10px;
+    min-height: 18px;
+}
+
+.lpv-diff-linenum {
+    display: inline-block;
+    width: 40px;
+    color: var(--text-muted, #666);
+    text-align: right;
+    padding-right: 10px;
+    flex-shrink: 0;
+    user-select: none;
+}
+
+.lpv-diff-prefix {
+    display: inline-block;
+    width: 15px;
+    flex-shrink: 0;
+    font-weight: bold;
+}
+
+/* Added lines - green */
+.lpv-diff-added {
+    background-color: rgba(46, 160, 67, 0.15);
+    color: var(--success-color, #3fb950);
+}
+
+.lpv-diff-added .lpv-diff-prefix {
+    color: var(--success-color, #3fb950);
+}
+
+/* Deleted lines - red */
+.lpv-diff-deleted {
+    background-color: rgba(248, 81, 73, 0.15);
+    color: var(--error-color, #f85149);
+}
+
+.lpv-diff-deleted .lpv-diff-prefix {
+    color: var(--error-color, #f85149);
+}
+
+/* Unchanged lines - muted */
+.lpv-diff-unchanged {
+    color: var(--text-muted, #8b949e);
+}
+
+.lpv-diff-unchanged .lpv-diff-prefix {
+    color: var(--text-muted, #666);
+}
+
+/* Placeholder message */
+.lpv-diff-placeholder {
+    padding: 15px;
+    text-align: center;
+    color: var(--text-muted, #888);
+    font-style: italic;
+}
+
+/* Hover effect for diff lines */
+.lpv-diff-line:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.lpv-diff-added:hover {
+    background-color: rgba(46, 160, 67, 0.25);
+}
+
+.lpv-diff-deleted:hover {
+    background-color: rgba(248, 81, 73, 0.25);
+}
+
+/* Worlds/Lorebooks styles */
+.lpv-worlds-section {
+    margin-bottom: 10px;
+    border: 1px solid var(--border-color, #444);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.lpv-worlds-section[open] {
+    border-color: var(--accent-color, #9ec84a);
+}
+
+.lpv-worlds-summary {
+    padding: 8px 10px;
+    background: var(--bg-secondary, #2a2a2a);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-color, #fff);
+}
+
+.lpv-worlds-content {
+    padding: 8px 10px;
+    background: var(--bg-primary, #1a1a1a);
+    border-top: 1px solid var(--border-color, #444);
+}
+
+/* Individual world group as a drawer */
+.lpv-world-group {
+    margin: 8px 0;
+    border: 1px solid var(--border-color, #444);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.lpv-world-group[open] {
+    border-color: var(--accent-color-secondary, #7aa2f7);
+}
+
+.lpv-world-title {
+    padding: 6px 10px;
+    background: var(--bg-secondary, #2a2a2a);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-color, #fff);
+    user-select: none;
+    list-style: none;
+    margin: 0;
+}
+
+.lpv-world-title::before {
+    content: "▶ ";
+    font-size: 10px;
+    margin-right: 5px;
+    display: inline-block;
+    transition: transform 0.15s ease;
+}
+
+.lpv-world-group[open] .lpv-world-title::before {
+    transform: rotate(90deg);
+}
+
+.lpv-world-title:hover {
+    background: var(--bg-hover, #3a3a3a);
+}
+
+.lpv-world-entries {
+    padding: 8px 10px;
+    background: var(--bg-primary, #1a1a1a);
+    border-top: 1px solid var(--border-color, #444);
+}
+
+/* Individual world entry as a nested drawer */
+.lpv-world-entry {
+    margin: 6px 0;
+    border: 1px solid var(--border-color, #444);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.lpv-world-entry[open] {
+    border-color: var(--accent-color, #9ec84a);
+}
+
+.lpv-world-comment {
+    padding: 5px 8px;
+    background: var(--bg-secondary, #2a2a2a);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--accent-color, #9ec84a);
+    user-select: none;
+    list-style: none;
+    margin: 0;
+}
+
+.lpv-world-comment::before {
+    content: "▶ ";
+    font-size: 9px;
+    margin-right: 4px;
+    display: inline-block;
+    transition: transform 0.15s ease;
+}
+
+.lpv-world-entry[open] .lpv-world-comment::before {
+    transform: rotate(90deg);
+}
+
+.lpv-world-comment:hover {
+    background: var(--bg-hover, #3a3a3a);
+}
+
+.lpv-world-entry-content {
+    padding: 6px 8px;
+    background: var(--bg-primary, #1a1a1a);
+    border-top: 1px solid var(--border-color, #444);
+}
+
+.lpv-world-content {
+    white-space: pre-wrap;
+    background: transparent;
+    padding: 4px 0;
+    margin: 0;
+    color: var(--text-color, #ddd);
+    font-size: 12px;
+}
+
+.lpv-worlds-placeholder {
+    color: var(--text-muted, #888);
+    font-style: italic;
+}
+
+.lpv-new-flag {
+    font-size: 11px;
+    color: var(--success-color, #7ee787);
+    font-weight: 700;
+    margin-left: 6px;
+}
+
+/* ========================================
+   HISTORY NAVIGATION STYLES
+   ======================================== */
+
+/* History Navigation Container */
+.lpv-history-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+    margin-right: 8px;
+}
+
+/* History Position Indicator */
+.lpv-history-position {
+    font-size: 12px;
+    color: var(--text-muted, #888);
+    min-width: 44px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Disabled Navigation Buttons */
+.lpv-history-nav button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.lpv-history-nav button:disabled:hover {
+    background: var(--bg-secondary, #2a2a2a);
+}
+
+/* Visual indicator for viewing historical prompt - panel styling */
+#last_prompt_panel[data-viewing-history="true"] .inline-drawer-header {
+    background: var(--warning-bg, rgba(255, 193, 7, 0.06));
+    border-left: 3px solid var(--warning-color, #ffc107);
+}
+
+/* History Indicator Bar (shown in body) */
+.lpv-history-indicator-bar {
+    background: var(--warning-bg, rgba(255, 193, 7, 0.1));
+    border: 1px solid var(--warning-color, #ffc107);
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--warning-color, #ffc107);
+}
+
+/* Persistence Warning */
+.lpv-persistence-warning {
+    background: rgba(248, 81, 73, 0.1);
+    border: 1px solid var(--error-color, #f85149);
+    border-radius: 4px;
+    padding: 6px 10px;
+    margin-bottom: 10px;
+    font-size: 11px;
+    color: var(--error-color, #f85149);
+}
+
+/* Calculate Diff Container */
+.lpv-diff-calculate-container {
+    text-align: center;
+    padding: 20px 15px;
+}
+
+.lpv-diff-calculate-container p {
+    margin: 0 0 12px 0;
+    color: var(--text-muted, #888);
+    font-style: normal;
+}
+
+#lpv-calculate-diff {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    font-size: 13px;
+}
+
+/* Computing Indicator */
+.lpv-computing-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent-color, #4a9eff);
+    font-style: italic;
+}
+
+.lpv-computing-indicator::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--accent-color, #4a9eff);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: lpv-spin 1s linear infinite;
+}
+
+@keyframes lpv-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Pinned panel styles - Left sidebar */
+.lpv-pinned-panel {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 23%;
+    height: 100%;
+    background: var(--bg-primary, #1a1a1a);
+    border-right: 2px solid var(--border-color, #444);
+    padding: 10px;
+    overflow-y: auto;
+    z-index: 9999;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease-in-out;
+    box-sizing: border-box;
+}
+
+.lpv-pinned-panel.open {
+    transform: translateX(0);
+    box-shadow: 5px 0 15px rgba(0, 0, 0, 0.3);
+}
+
+.lpv-pinned-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid var(--border-color, #444);
+    background: var(--bg-secondary, #2a2a2a);
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.lpv-pinned-title {
+    font-weight: bold;
+    font-size: 14px;
+    color: var(--text-color, #fff);
+    flex: 1;
+}
+
+.lpv-pinned-controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.lpv-pinned-header button {
+    background: var(--bg-secondary, #2a2a2a);
+    border: 1px solid var(--border-color, #444);
+    color: var(--text-color, #fff);
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 12px;
+    transition: background 0.15s ease;
+}
+
+.lpv-pinned-header button:hover {
+    background: var(--bg-hover, #3a3a3a);
+}
+
+.lpv-pinned-header button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.lpv-pinned-body {
+    font-size: 13px;
+    padding: 10px;
+    overflow-y: auto;
+}
+
+/* Pin button active state */
+#lpv-pin.lpv-pinned-active {
+    background: var(--accent-color, #4a9eff);
+    color: var(--text-on-accent, #fff);
+}
+
+/* ========================================
+   GENERIC DRAWER STYLES (for parsed prompts)
+   ======================================== */
+
+.lpv-drawer {
+    margin-bottom: 10px;
+    border: 1px solid var(--border-color, #444);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.lpv-drawer[open] {
+    border-color: var(--accent-color, #4a9eff);
+}
+
+.lpv-drawer-summary {
+    padding: 8px 10px;
+    background: var(--bg-secondary, #2a2a2a);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-color, #fff);
+    user-select: none;
+    list-style: none;
+}
+
+.lpv-drawer-summary::-webkit-details-marker {
+    display: none;
+}
+
+.lpv-drawer-summary::before {
+    content: "▶ ";
+    font-size: 10px;
+    margin-right: 5px;
+    display: inline-block;
+    transition: transform 0.15s ease;
+}
+
+.lpv-drawer[open] .lpv-drawer-summary::before {
+    transform: rotate(90deg);
+}
+
+.lpv-drawer-summary:hover {
+    background: var(--bg-hover, #3a3a3a);
+}
+
+.lpv-drawer-content {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    background: var(--bg-primary, #1a1a1a);
+    padding: 8px 10px;
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-color, #ddd);
+    max-height: 400px;
+    overflow-y: auto;
+    border-top: 1px solid var(--border-color, #444);
+}
+
+/* Also apply to pinned panel */
+.lpv-pinned-body .lpv-drawer {
+    margin-bottom: 10px;
+}

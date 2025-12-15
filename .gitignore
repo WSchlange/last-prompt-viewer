@@ -1,0 +1,17 @@
+# Node/JS artifacts
+node_modules/
+coverage/
+dist/
+build/
+
+# Editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env/config
+.env
+.env.*
